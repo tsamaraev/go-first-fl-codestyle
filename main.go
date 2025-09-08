@@ -2,10 +2,13 @@ package main
 
 import (
 	"fmt"
+	"github.com/fatih/color"
 	"math/rand"
 	"strings"
 )
 
+// Attack вычисляет и возвращает строку с уроном,
+// нанесённым персонажем в зависимости от его класса.
 func Attack(charName, charClass string) string {
 	switch charClass {
 	case "warrior":
@@ -19,7 +22,8 @@ func Attack(charName, charClass string) string {
 	}
 }
 
-// обратите внимание на "if else" и на "else"
+// Defense вычисляет и возвращает строку с количеством урона,
+// который персонаж заблокировал в зависимости от его класса.
 func Defense(charName, charClass string) string {
 	switch charClass {
 	case "warrior":
@@ -33,7 +37,8 @@ func Defense(charName, charClass string) string {
 	}
 }
 
-// обратите внимание на "if else" и на "else"
+// Special возвращает строку с применением специального умения
+// персонажа в зависимости от его класса.
 func Special(charName, charClass string) string {
 	switch charClass {
 	case "warrior":
@@ -47,6 +52,8 @@ func Special(charName, charClass string) string {
 	}
 }
 
+// StartTraining запускает тренировку выбранного персонажа.
+// Позволяет выполнять команды attack, defense, special или завершить тренировку (skip).
 func StartTraining(charName, charClass string) string {
 	switch charClass {
 	case "warrior":
@@ -87,7 +94,8 @@ func StartTraining(charName, charClass string) string {
 	return "Тренировка окончена"
 }
 
-// обратите внимание на имя функции и имена переменных
+// ChooseCharClass позволяет игроку выбрать класс персонажа.
+// Возвращает выбранный класс: warrior, mage или healer.
 func ChooseCharClass() string {
 	var approveChoice string
 	var charClass string
@@ -115,9 +123,15 @@ func ChooseCharClass() string {
 	return charClass
 }
 
-// обратите внимание на имена переменных
+// RandInt возвращает случайное число в диапазоне [min, max).
+func RandInt(min, max int) int {
+	return rand.Intn(max-min) + min
+}
+
+// main — точка входа в программу.
+// Здесь приветствие игрока, выбор класса и запуск тренировки.
 func main() {
-	fmt.Println("Приветствую тебя, искатель приключений!")
+	color.Red("🔥 Приветствую тебя, искатель приключений!")
 	fmt.Println("Прежде чем начать игру...")
 
 	var charName string
@@ -125,15 +139,10 @@ func main() {
 	fmt.Scanf("%s\n", &charName)
 
 	fmt.Printf("Здравствуй, %s\n", charName)
-	fmt.Println("Сейчас твоя выносливость — 80, атака — 5 и защита — 10.")
+	color.Green("✅ Сейчас твоя выносливость — 80, атака — 5 и защита — 10.")
 	fmt.Println("Ты можешь выбрать один из трёх путей силы:")
-	fmt.Println("Воитель, Маг, Лекарь")
+	color.Cyan("⚔️  Воитель, 🪄 Маг, ✨ Лекарь")
 
 	charClass := ChooseCharClass()
-
 	fmt.Println(StartTraining(charName, charClass))
-}
-
-func RandInt(min, max int) int {
-	return rand.Intn(max-min) + min
 }
